@@ -117,7 +117,8 @@ function processDirectory(dirPath, ig) {
     if (stats.isSymbolicLink()) continue;
 
     // Check .gitignore rules
-    if (ig.ignores(relativePath)) {
+    const ignorePath = stats.isDirectory() ? `${relativePath}/` : relativePath;
+    if (ig.ignores(ignorePath)) {
       continue;
     }
 
